@@ -106,7 +106,15 @@ describe("running application", () => {
   });
 
   test("searches available catalog products using the server contract", async () => {
-    const response = await fetch(`${base}/api/search?q=${encodeURIComponent("книга")}`);
+    const response = await fetch(`${base}/api/search?query=${encodeURIComponent("книга")}`);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      products: [{ id: 1, name: "Книга об архитектуре" }],
+    });
+  });
+
+  test("searches with the query parameter name used by the frontend (regression for issue #1)", async () => {
+    const response = await fetch(`${base}/api/search?query=${encodeURIComponent("Книга")}`);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
       products: [{ id: 1, name: "Книга об архитектуре" }],
